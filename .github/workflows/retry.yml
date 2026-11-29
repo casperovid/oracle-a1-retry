@@ -44,3 +44,9 @@ jobs:
           SUPPRESS_LABEL_WARNING: 'True'
           OCI_CLI_SUPPRESS_FILE_PERMISSIONS_WARNING: 'True'
         run: bash retry.sh
+
+      - name: Start neste kjøring hvis denne ble avbrutt
+        if: cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run retry.yml --repo "$GITHUB_REPOSITORY" --ref main

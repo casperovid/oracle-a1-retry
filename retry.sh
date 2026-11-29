@@ -138,4 +138,9 @@ while [ $(( $(date +%s) - START )) -lt $VARIGHET ]; do
   fi
 done
 
-echo "$(tid) Kjøringen er ferdig. Neste kjøring tar over."
+echo "$(tid) Kjøringen er ferdig. Starter neste kjøring selv."
+if gh workflow run retry.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+  echo "$(tid) Neste kjøring er startet."
+else
+  echo "$(tid) Klarte ikke å starte neste kjøring. Den planlagte starten tar over."
+fi
